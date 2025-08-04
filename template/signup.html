@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* General styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: black;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #ff9900;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Form styling */
+        form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(255, 153, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* Input fields */
+        input[type="text"],
+        input[type="password"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #ff9900;
+            border-radius: 5px;
+            font-size: 1em;
+            color: black;
+            background-color: #f5f5f5;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: black;
+            outline: none;
+            background-color: white;
+        }
+
+        /* Labels for inputs */
+        form > input[type="text"]::placeholder,
+        form > input[type="password"]::placeholder {
+            color: #888;
+        }
+
+        /* Role selection */
+        #div-role {
+            margin: 20px 0;
+            color: black;
+        }
+
+        #div-role p {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ff9900;
+        }
+
+        #div-role ul {
+            list-style: none;
+            padding: 0;
+            color: black;
+        }
+
+        #div-role li {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #ff9900; /* Orange radio button */
+            cursor: pointer;
+        }
+
+        label {
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+
+        /* Warning message */
+        #div-warning {
+            color: #ff9900;
+            font-weight: bold;
+            margin: 15px 0;
+            min-height: 20px; /* Prevents layout shift */
+            text-align: center;
+        }
+
+        /* Buttons */
+        button {
+            background-color: #ff9900;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 10px 0;
+            width: 100%;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        button:hover {
+            background-color: black;
+            color: #ff9900;
+        }
+
+        button[name="btn"][value="log in"] {
+            background-color: transparent;
+            border: 2px solid #ff9900;
+            color: #ff9900;
+        }
+
+        button[name="btn"][value="log in"]:hover {
+            background-color: #ff9900;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sign-up page</h1>
+    <form action="" method="post">
+        <input type="text" name="username">Enter name here
+        <br>
+        <input type="password" name="password">Enter your password
+        <br>
+        <div id="div-role">
+            <p>Choose your role</p>
+            <ul>
+                <li>
+                    <input type="radio" name="role" value="student" id="student">
+                    <label for="student">Student</label>
+                </li>
+                <li>
+                    <input type="radio" name="role" value="teacher" id="teacher">
+                    <label for="teacher">Teacher</label>
+                </li>
+            </ul>
+        </div>
+        <div id="div-warning">{{warning}}</div>
+        <button type="submit" name="btn" value="sign up">SIGN UP</button>
+        <br>
+        <button type="submit" name="btn" value="log in">LOG IN</button>
+    </form>
+</body>
+</html>

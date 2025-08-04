@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQ Form</title>
+    <style>
+        body {
+            background-color: #ff9900;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        #mcqForm {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 800px;
+            text-align: center;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        #div-question {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+            width: 100%;
+            text-align: left;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #ff9900;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e9ecef;
+        }
+
+        #div-question::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #div-question::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        #div-question::-webkit-scrollbar-thumb {
+            background: #ff9900;
+            border-radius: 4px;
+        }
+
+        #div-question::-webkit-scrollbar-thumb:hover {
+            background: #e68a00;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            width: 100%;
+        }
+
+        li {
+            margin-bottom: 10px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        li p {
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-wrap: break-word;
+            max-width: 100%;
+        }
+
+        code {
+            display: block;
+            white-space: pre-wrap;
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: monospace;
+            max-width: 100%;
+        }
+
+        label {
+            display: inline-block;
+            margin-left: 8px;
+        }
+
+        #div-button {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 2px solid #dee2e6;
+            border-radius: 15px;
+            padding: 25px 20px;
+            margin: 25px 0;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative corner elements */
+        #div-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(45deg, #ff9900, #ffb84d);
+            border-radius: 0 0 15px 0;
+        }
+
+        #div-button::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(45deg, #ff9900, #ffb84d);
+            border-radius: 15px 0 0 0;
+        }
+
+        /* Button container styling */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Radio button styling */
+        .radio-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .radio-item:hover {
+            transform: translateY(-1px);
+        }
+
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #ff9900;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            cursor: pointer;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            min-width: 120px;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        #submitBtn {
+            background: linear-gradient(45deg, #333, #555);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #submitBtn:hover {
+            background: linear-gradient(45deg, #ff9900, #ffb84d);
+            color: black;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 153, 0, 0.3);
+        }
+
+        #acceptBtn {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        #acceptBtn:hover {
+            background: linear-gradient(45deg, #34ce57, #17a2b8);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        /* Section title */
+        .section-title {
+            color: #333;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(to right, #ff9900, #ffb84d);
+            border-radius: 1px;
+        }
+
+        #div-feedback {
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+            width: 100%;
+            margin: 20px auto;
+            background-color: #75a8da;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        #div-feedback p {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        a {
+            display: inline-block;
+            max-width: 100%;
+            overflow-wrap: break-word;
+            color: #0066cc;
+            text-decoration: underline;
+        }
+        
+        #timer {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff9900;
+            margin-bottom: 15px;
+        }
+
+        .disabled {
+            opacity: 0.5;
+            cursor: not-allowed !important;
+        }
+
+        #div-review {
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            resize: vertical;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #ff9900;
+            box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.1);
+        }
+
+        /* For code/programming questions */
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            text-align: left;
+            max-width: 100%;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            #mcqForm {
+                width: 95%;
+                padding: 15px;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            button {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            #div-button {
+                padding: 20px 15px;
+            }
+
+            #div-question {
+                max-height: 250px;
+            }
+        }
+        
+        #error {
+            font-size: 14px;
+            color: red;
+        }
+    </style>
+</head> 
+<body>
+    <form id="mcqForm" action="" method="post">
+        <div id="div-question">
+            <span style="white-space: pre-wrap">{{question}}</span>
+        </div>
+
+        <div id="div-feedback">
+            <p id="feedback1">{{ feedback1 }}</p>
+            <p id="feedback2">{{ feedback2 }}</p>
+            <p id="feedback3">{{ feedback3 }}</p>
+        </div>
+
+        <div id="div-review">
+            <textarea name="review" id="" cols="50" rows="10" placeholder="Enter your feedback to regenerate:"></textarea>
+        </div>
+
+        <div id="div-button">
+            <div class="section-title">Question Settings</div>
+            
+            <div class="radio-group">
+                <div class="radio-item">
+                    <input type="radio" name="level" value="easy" id="easy">
+                    <label for="easy">Easy</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" name="level" value="hard" id="hard">
+                    <label for="hard">Hard</label>
+                </div>
+            </div>
+
+            <div class="button-container">
+                <button type="submit" name="btn" value="accept" id="acceptBtn">Accept</button>
+                <button type="submit" name="btn" value="regenerate" id="submitBtn">Regenerate</button>
+            </div>
+        </div>
+        <br>
+        <p id="error">{{error_text}}</p>
+    </form>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Function to make links in the feedback2 element clickable
+            function makeLinksClickable() {
+                const feedback2Element = document.getElementById('feedback2');
+                
+                if (feedback2Element && feedback2Element.innerHTML) {
+                    // URL regex pattern that matches http/https URLs
+                    const urlRegex = /(https?:\/\/[^\s]+)/g;
+                    
+                    // Replace URLs with anchor tags
+                    feedback2Element.innerHTML = feedback2Element.innerHTML.replace(urlRegex, function(url) {
+                        // Remove any trailing punctuation that might be caught in the regex
+                        let cleanUrl = url;
+                        if (cleanUrl.endsWith('.') || cleanUrl.endsWith(',') || cleanUrl.endsWith(';') || cleanUrl.endsWith(')') || cleanUrl.endsWith(']')) {
+                            const lastChar = cleanUrl.slice(-1);
+                            cleanUrl = cleanUrl.slice(0, -1);
+                            return '<a href="' + cleanUrl + '" target="_blank">' + cleanUrl + '</a>' + lastChar;
+                        }
+                        return '<a href="' + cleanUrl + '" target="_blank">' + cleanUrl + '</a>';
+                    });
+                }
+            }
+            
+            // Call the function to make links clickable when the page loads
+            makeLinksClickable();
+        });
+    </script>
+</body>
+</html>
